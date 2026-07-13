@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+		<title>tfl</title>
+		<meta name="description" content="live TfL station departures and line status" />
+
+		<meta name="color-scheme" content="dark light" />
+		<script>
+			(function () {
+				try {
+					var stored = localStorage.getItem('tfl-theme');
+					var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
+					document.documentElement.setAttribute('data-theme', theme);
+				} catch (e) {}
+			})();
+		</script>
+
+		<script>
+			// Single-file build: favicon and PWA manifest are injected as data URIs
+			// so the page stays self-contained (start_url must be absolute in a
+			// data-URI manifest, hence runtime injection).
+			(function () {
+				var svg =
+					"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>" +
+					"<circle cx='32' cy='32' r='22' fill='none' stroke='#dc241f' stroke-width='9'/>" +
+					"<rect x='6' y='26' width='52' height='12' rx='2' fill='#0019a8'/>" +
+					'</svg>';
+				var icon = 'data:image/svg+xml,' + encodeURIComponent(svg);
+
+				var favicon = document.createElement('link');
+				favicon.rel = 'icon';
+				favicon.type = 'image/svg+xml';
+				favicon.href = icon;
+				document.head.appendChild(favicon);
+
+				var manifest = {
+					name: 'tfl',
+					short_name: 'tfl',
+					description: 'live TfL station departures and line status',
+					start_url: location.href.split('#')[0],
+					display: 'standalone',
+					display_override: ['standalone', 'minimal-ui'],
+					orientation: 'portrait',
+					background_color: '#0f1115',
+					theme_color: '#0f1115',
+					categories: ['travel', 'navigation'],
+					icons: [{ src: icon, type: 'image/svg+xml', sizes: 'any', purpose: 'any' }]
+				};
+				var link = document.createElement('link');
+				link.rel = 'manifest';
+				link.href =
+					'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+				document.head.appendChild(link);
+			})();
+		</script>
+
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="tfl" />
+		<meta name="application-name" content="tfl" />
+		<meta name="format-detection" content="telephone=no" />
+	</head>
+	<body>
+		<div id="app" style="display: contents"></div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>
